@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Fahrzeuge – Autovermietung</title>
+</head>
+<body>
+  <h1>Unsere Fahrzeuge</h1>
+  <ul id="liste"></ul>
+
+  <script>
+    fetch('/fahrzeuge')
+      .then(antwort => antwort.json())
+      .then(fahrzeuge => {
+        const liste = document.getElementById('liste');
+        fahrzeuge.forEach(f => {
+          const eintrag = document.createElement('li');
+          eintrag.textContent = `${f.marke} ${f.modell} (${f.kategorie}) – ${f.station}`;
+          liste.appendChild(eintrag);
+        });
+      });
+  </script>
+</body>
+</html>

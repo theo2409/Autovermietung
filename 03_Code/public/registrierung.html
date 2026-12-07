@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrierung – Autovermietung</title>
+</head>
+<body>
+  <h1>Registrierung</h1>
+
+  <form id="registrierung" action="/registrieren" method="POST">
+    <fieldset>
+      <legend>Kundenart</legend>
+      <label><input type="radio" name="kundenart" value="privat" required> Privat</label>
+      <label><input type="radio" name="kundenart" value="geschaeftskunde"> Geschäftskunde</label>
+    </fieldset>
+
+    <p><label>Vorname <input type="text" name="vorname" required maxlength="50"></label></p>
+    <p><label>Nachname <input type="text" name="nachname" required maxlength="50"></label></p>
+    <p><label>Geburtsdatum <input type="date" name="geburtsdatum" required></label></p>
+    <p><label>E-Mail <input type="email" name="email" required></label></p>
+    <p><label>Passwort <input type="password" name="passwort" required minlength="8"></label></p>
+    <p><label>Passwort wiederholen <input type="password" name="passwort2" required minlength="8"></label></p>
+    <p><label>Telefonnummer <input type="tel" name="telefonnummer" required placeholder="+49 176 12345678"></label></p>
+    <p><label>Straße <input type="text" name="strasse" required></label></p>
+    <p><label>Hausnummer <input type="text" name="hausnummer" required></label></p>
+    <p><label>PLZ <input type="text" name="plz" required pattern="[0-9]{5}"></label></p>
+    <p><label>Ort <input type="text" name="ort" required></label></p>
+
+    <p>
+      <label>
+        <input type="checkbox" name="geburtstags_optin">
+        Ich möchte zu meinem Geburtstag eine E-Mail erhalten.
+      </label>
+    </p>
+
+    <button type="submit">Registrieren</button>
+  </form>
+</body>
+</html>
